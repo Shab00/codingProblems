@@ -33,20 +33,34 @@ class SetOfStacks:
         self.stacks = []
 
     def push(self, value) -> None:
-        pass
+        if self.stacks == [] or len(self.stacks[-1]) >= self.capacity:
+            self.stacks.append([])
+
+        self.stacks[-1].append(value)
 
     def pop(self):
-        pass
+
+        num = self.stacks[-1].pop()
+
+        if len(self.stacks[-1]) == 0:
+            self.stacks.pop()
+
+        return num
 
     def peek(self):
-        pass
+
+        return self.stacks[-1][-1]
 
     def is_empty(self) -> bool:
-        pass
+        return self.stacks == []
 
     def pop_at(self, index: int):
-        # follow-up
-        pass
+        num = self.stacks[index].pop()
+
+        if len(self.stacks[index]) == 0:
+            self.stacks.pop(index)
+
+        return num
 
 
 # --------------------------------------------------------------------------
