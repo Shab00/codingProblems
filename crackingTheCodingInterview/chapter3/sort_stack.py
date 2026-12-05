@@ -26,8 +26,16 @@ Rules
 
 
 def sort_stack(stack: list) -> list:
-    # your code here
-    pass
+    temp = []
+
+
+    while stack:
+        cur = stack.pop()
+        while temp and temp[-1] < cur:
+            stack.append(temp.pop())
+        temp.append(cur)
+
+    return temp
 
 
 # --------------------------------------------------------------------------
