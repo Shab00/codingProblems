@@ -22,21 +22,41 @@ Rules
 
 class MyQueue:
     def __init__(self):
-        pass
+        self.stackOne = []
+        self.stackTwo = []
 
     def add(self, value) -> None:
-        pass
+        self.stackOne.append(value)
 
     def remove(self):
-        # remove and return the oldest item
-        pass
+        removed = None
+
+        while self.stackOne:
+            self.stackTwo.append(self.stackOne.pop())
+
+        removed = self.stackTwo.pop()
+
+        while self.stackTwo:
+            self.stackOne.append(self.stackTwo.pop())
+
+        return removed
 
     def peek(self):
         # return the oldest item without removing it
-        pass
+        peeked = None
+
+        while self.stackOne:
+            self.stackTwo.append(self.stackOne.pop())
+
+        peeked = self.stackTwo[-1]
+
+        while self.stackTwo:
+            self.stackOne.append(self.stackTwo.pop())
+
+        return peeked
 
     def is_empty(self) -> bool:
-        pass
+        return self.stackOne == []
 
 
 # --------------------------------------------------------------------------
