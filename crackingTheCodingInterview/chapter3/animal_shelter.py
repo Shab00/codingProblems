@@ -25,12 +25,11 @@ Rules for these tests
 - The dequeue methods return the Animal object itself.
 - If there's no suitable animal, return None.
 """
-
+from collections import deque
 
 class Animal:
     def __init__(self, name: str):
         self.name = name
-
 
 class Dog(Animal):
     pass
@@ -41,20 +40,43 @@ class Cat(Animal):
 
 
 class AnimalShelter:
-    def __init__(self):
-        pass
+    def __init__(self) -> None:
+        self._dogs: deque[Dog] = deque()
+        self._cats: deque[Cat] = deque()
+        self._order: int = 0
 
     def enqueue(self, animal: Animal) -> None:
-        pass
+        animal.order = self._order
+        self._order += 1
 
-    def dequeue_any(self):
-        pass
+        if isinstance(animal, Dog):
+            self._dogs.append(animal)
+        elif isinstance(animal, Cat):
+            self._cats.append(animal)
+        else:
+            return None
 
-    def dequeue_dog(self):
-        pass
+    def dequeue_dog(self) -> Dog:
+        if not self._dogs:
+            return None
+        return self._dogs.popleft()
 
-    def dequeue_cat(self):
-        pass
+    def dequeue_cat(self) -> Cat:
+        if not self._cats:
+            return None
+        return self._cats.popleft()
+
+    def dequeue_any(self) -> Animal:
+        if not self._dogs and not self._cats:
+            return None
+        if not self._dogs:
+            return self.dequeue_cat()
+        if not self._cats:
+            return self.dequeue_dog()
+
+        if self._dogs[0].order < self._cats[0].order:
+            return self.dequeue_dog()
+        return self.dequeue_cat()
 
 
 # --------------------------------------------------------------------------
